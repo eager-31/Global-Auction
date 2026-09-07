@@ -1,0 +1,42 @@
+# Render Blueprint. Import via Render dashboard -> New -> Blueprint.
+# Fill MONGO_URI and REDIS_URL in the "globalauction-shared" env group,
+# and FRONTEND_ORIGIN on the API service, after the first deploy.
+
+envVarGroups:
+  - name: globalauction-shared
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+
+services:
+  - type: web
+    name: globalauction-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - fromGroup: globalauction-shared
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        sync: false
+
+  - type: worker
+    name: globalauction-worker
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: node src/jobs/auctionCloseQueue.js
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - fromGroup: globalauction-shared
+      - key: NODE_ENV
+        value: production

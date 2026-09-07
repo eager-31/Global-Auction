@@ -1,0 +1,13 @@
+{
+  "name": "globalauction",
+  "version": "1.0.0",
+  "description": "GlobalAuction — backend API + vanilla-JS frontend",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix backend run dev",
+    "worker": "npm --prefix backend run worker",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test",
+    "start": "npm --prefix backend start"
+  }
+}
