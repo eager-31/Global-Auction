@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Manual socket check: open in two tabs, join the same auction id, place a
+     bid elsewhere, and both tabs should log bid_update without refreshing. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Socket test</title>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  </head>
+  <body style="font-family: monospace">
+    <input id="auctionId" placeholder="auction _id" size="30" />
+    <button id="join">Join</button>
+    <pre id="log"></pre>
+
+    <script>
+      const socket = io('http://localhost:5000');
+      const log = (msg) => {
+        document.getElementById('log').textContent =
+          new Date().toLocaleTimeString() + '  ' + msg + '\n' +
+          document.getElementById('log').textContent;
+      };
+
+      socket.on('connect', () => log('connected: ' + socket.id));
+      socket.on('disconnect', () => log('disconnected'));
+      socket.on('bid_update', (data) => log('bid_update ' + JSON.stringify(data)));
+      socket.on('auction_closed', (data) => log('auction_closed ' + JSON.stringify(data)));
+
+      document.getElementById('join').onclick = () => {
+        const id = document.getElementById('auctionId').value.trim();
+        socket.emit('join_auction', id);
+        log('joined ' + id);
+      };
+    </script>
+  </body>
+</html>
