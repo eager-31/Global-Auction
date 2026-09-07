@@ -28,15 +28,4 @@ services:
       - key: FRONTEND_ORIGIN
         sync: false
 
-  - type: worker
-    name: globalauction-worker
-    runtime: docker
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
-    dockerCommand: node src/jobs/auctionCloseQueue.js
-    plan: starter
-    autoDeploy: true
-    envVars:
-      - fromGroup: globalauction-shared
-      - key: NODE_ENV
-        value: production
+  
