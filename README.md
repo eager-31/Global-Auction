@@ -1,5 +1,7 @@
 # GlobalAuction
 
+[![CI](https://github.com/eager-31/Global-Auction/actions/workflows/ci.yml/badge.svg)](https://github.com/eager-31/Global-Auction/actions/workflows/ci.yml)
+
 **A real-time auction marketplace where multiple users bid concurrently on live lots — built to solve the hard part: keeping bids consistent under race conditions without losing an update.**
 
 | | |
